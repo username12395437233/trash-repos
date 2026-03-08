@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Пять сладких артефактов</title>
+    <style>
+      :root {
+        --bg-top: #2c1942;
+        --bg-bottom: #120b1f;
+        --paper: rgba(255, 248, 238, 0.9);
+        --paper-strong: #fff7ef;
+        --ink: #4e2d46;
+        --muted: #846a7c;
+        --gold: #f2c46f;
+        --rose: #e98bb0;
+        --peach: #f6caa3;
+        --mint: #bfe2d3;
+        --shadow: 0 18px 45px rgba(8, 4, 20, 0.35);
+        --radius: 28px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+        color: var(--ink);
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(255, 221, 167, 0.28),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(233, 139, 176, 0.18),
+            transparent 25%
+          ),
+          linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: auto;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        filter: blur(18px);
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      body::before {
+        top: 40px;
+        left: -50px;
+        background: rgba(242, 196, 111, 0.3);
+      }
+
+      body::after {
+        right: -60px;
+        bottom: 80px;
+        background: rgba(233, 139, 176, 0.24);
+      }
+
+      .page {
+        width: min(100%, 480px);
+        margin: 0 auto;
+        padding: 18px 14px 28px;
+      }
+
+      .shell {
+        position: relative;
+        overflow: hidden;
+        border-radius: 34px;
+        padding: 20px 16px 18px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 24%),
+          linear-gradient(
+            180deg,
+            rgba(255, 247, 239, 0.95),
+            rgba(255, 243, 231, 0.88)
+          );
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 235, 218, 0.55);
+      }
+
+      .shell::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 15% 12%,
+            rgba(255, 255, 255, 0.7) 0 2px,
+            transparent 3px
+          ),
+          radial-gradient(
+            circle at 82% 8%,
+            rgba(255, 255, 255, 0.65) 0 2px,
+            transparent 3px
+          ),
+          radial-gradient(
+            circle at 88% 34%,
+            rgba(255, 255, 255, 0.45) 0 2px,
+            transparent 3px
+          ),
+          radial-gradient(
+            circle at 12% 72%,
+            rgba(255, 255, 255, 0.5) 0 2px,
+            transparent 3px
+          );
+        pointer-events: none;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(78, 45, 70, 0.08);
+        color: #7c5870;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      .hero {
+        padding: 10px 6px 18px;
+      }
+
+      .hero h1 {
+        margin-top: 14px;
+        font-size: 34px;
+        line-height: 0.95;
+        color: #5b304a;
+      }
+
+      .hero p {
+        margin-top: 12px;
+        color: var(--muted);
+        line-height: 1.55;
+        font-size: 15px;
+      }
+
+      .chapter {
+        position: relative;
+        padding: 18px;
+        border-radius: var(--radius);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.82),
+          rgba(255, 248, 240, 0.94)
+        );
+        border: 1px solid rgba(222, 191, 173, 0.65);
+      }
+
+      .chapter::after {
+        content: "";
+        position: absolute;
+        right: -18px;
+        top: -12px;
+        width: 72px;
+        height: 72px;
+        background: radial-gradient(
+          circle,
+          rgba(242, 196, 111, 0.34),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .chapter-label {
+        color: #b8845c;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .chapter h2 {
+        margin-top: 10px;
+        font-size: 27px;
+        line-height: 1.08;
+        font-family:
+          "Baskerville Old Face", "Palatino Linotype", "Book Antiqua", Georgia,
+          serif;
+        font-weight: 700;
+      }
+
+      .chapter-body {
+        margin-top: 14px;
+        display: grid;
+        gap: 10px;
+        color: var(--ink);
+        font-size: 17px;
+        line-height: 1.68;
+        font-family:
+          "Baskerville Old Face", "Palatino Linotype", "Book Antiqua", Georgia,
+          serif;
+        letter-spacing: 0.01em;
+      }
+
+      .map-card,
+      .controls,
+      .message {
+        margin-top: 16px;
+        border-radius: var(--radius);
+        background: rgba(255, 251, 246, 0.84);
+        border: 1px solid rgba(230, 206, 188, 0.75);
+      }
+
+      .map-card {
+        padding: 16px;
+      }
+
+      .map-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .map-head h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+
+      .map-head span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .map-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .piece {
+        position: relative;
+        min-height: 110px;
+        padding: 12px;
+        overflow: hidden;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #f4e6d8, #fff7ef);
+        border: 1px solid rgba(216, 186, 166, 0.9);
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        transition:
+          transform 0.45s ease,
+          box-shadow 0.45s ease,
+          border-color 0.45s ease;
+      }
+
+      .piece::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border-radius: 18px;
+        border: 1px dashed rgba(125, 95, 112, 0.26);
+      }
+
+      .piece::after {
+        content: "";
+        position: absolute;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.45);
+        top: -10px;
+        right: -8px;
+      }
+
+      .piece strong,
+      .piece span {
+        position: relative;
+        z-index: 1;
+        display: block;
+      }
+
+      .piece strong {
+        font-size: 15px;
+      }
+
+      .piece span {
+        margin-top: 8px;
+        color: #8a6d7e;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      .piece.revealed {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        border-color: rgba(170, 95, 135, 0.95);
+        box-shadow:
+          0 14px 24px rgba(107, 62, 88, 0.14),
+          0 0 0 3px rgba(233, 139, 176, 0.3);
+      }
+
+      .piece--1 {
+        background:
+          radial-gradient(
+            circle at 25% 20%,
+            rgba(191, 226, 211, 0.95),
+            transparent 28%
+          ),
+          linear-gradient(135deg, #e9f4ee, #fff8f0);
+      }
+
+      .piece--2 {
+        background:
+          radial-gradient(
+            circle at 75% 24%,
+            rgba(246, 202, 163, 0.95),
+            transparent 28%
+          ),
+          linear-gradient(135deg, #fceddf, #fff7ef);
+      }
+
+      .piece--3 {
+        background:
+          radial-gradient(
+            circle at 30% 72%,
+            rgba(233, 139, 176, 0.7),
+            transparent 28%
+          ),
+          linear-gradient(135deg, #ffeef4, #fff7ef);
+      }
+
+      .piece--4 {
+        background:
+          radial-gradient(
+            circle at 80% 78%,
+            rgba(186, 214, 241, 0.92),
+            transparent 28%
+          ),
+          linear-gradient(135deg, #eff6ff, #fff7ef);
+      }
+
+      .piece--5 {
+        background:
+          radial-gradient(
+            circle at 18% 26%,
+            rgba(242, 196, 111, 0.88),
+            transparent 28%
+          ),
+          linear-gradient(135deg, #fff3d9, #fff7ef);
+        grid-column: 1 / -1;
+      }
+
+      .controls {
+        padding: 16px;
+      }
+
+      .controls p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .input-row {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      input,
+      button {
+        width: 100%;
+        border: none;
+        border-radius: 18px;
+        font: inherit;
+      }
+
+      input {
+        padding: 16px 18px;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(222, 191, 173, 0.9);
+        font-size: 16px;
+      }
+
+      input:focus {
+        outline: 2px solid rgba(233, 139, 176, 0.45);
+        outline-offset: 2px;
+      }
+
+      button {
+        padding: 15px 18px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fffaf4;
+        background: linear-gradient(135deg, #d7779f, #8d5e85);
+        box-shadow: 0 12px 24px rgba(141, 94, 133, 0.24);
+      }
+
+      button:disabled {
+        opacity: 0.5;
+        box-shadow: none;
+      }
+
+      .status {
+        min-height: 22px;
+        margin-top: 12px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .status.ok {
+        color: #679578;
+      }
+
+      .message {
+        position: relative;
+        min-height: 220px;
+        padding: 20px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .message.visible {
+        display: flex;
+        animation: rise 0.9s ease;
+      }
+
+      .message::before,
+      .message::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(4px);
+      }
+
+      .message::before {
+        width: 160px;
+        height: 160px;
+        top: -40px;
+        left: -30px;
+        background: rgba(242, 196, 111, 0.28);
+      }
+
+      .message::after {
+        width: 180px;
+        height: 180px;
+        right: -60px;
+        bottom: -70px;
+        background: rgba(233, 139, 176, 0.24);
+      }
+
+      .message-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .message-inner h3 {
+        font-size: 31px;
+        line-height: 1.12;
+        margin-bottom: 10px;
+      }
+
+      .message-inner p {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .sparkles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .sparkles span {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          #fff 0%,
+          rgba(255, 255, 255, 0) 70%
+        );
+        animation: twinkle 2.8s infinite ease-in-out;
+      }
+
+      .sparkles span:nth-child(1) {
+        top: 18%;
+        left: 16%;
+      }
+
+      .sparkles span:nth-child(2) {
+        top: 22%;
+        right: 18%;
+        animation-delay: 0.5s;
+      }
+
+      .sparkles span:nth-child(3) {
+        bottom: 24%;
+        left: 22%;
+        animation-delay: 1s;
+      }
+
+      .sparkles span:nth-child(4) {
+        bottom: 18%;
+        right: 24%;
+        animation-delay: 1.5s;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.2;
+          transform: scale(0.8);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.35);
+        }
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="shell">
+        <section class="hero">
+          <h1>Пять сладких артефактов</h1>
+          <p>
+            Маленькое путешествие по дому, где было очень много всего и главное
+            что с тобой.
+          </p>
+        </section>
+
+        <section class="chapter" id="chapterCard" tabindex="-1">
+          <p class="chapter-label" id="chapterLabel">Глава 1</p>
+          <h2 id="chapterTitle">Начало пути</h2>
+          <div class="chapter-body" id="chapterBody"></div>
+        </section>
+
+        <section class="map-card" id="mapCard">
+          <div class="map-head">
+            <h3>Карта</h3>
+            <span id="mapProgress">1 из 5</span>
+          </div>
+          <div class="map-grid">
+            <article class="piece piece--1" id="piece1">
+              <strong>Фрагмент I</strong>
+              <span>Место, где мы любим отдыхать и смотреть фильмы.</span>
+            </article>
+            <article class="piece piece--2" id="piece2">
+              <strong>Фрагмент II</strong>
+              <span
+                >Там, где начинается утро и всегда можно найти что-то
+                сладкое.</span
+              >
+            </article>
+            <article class="piece piece--3" id="piece3">
+              <strong>Фрагмент III</strong>
+              <span>Там, где рождаются самые сладкие сны.</span>
+            </article>
+            <article class="piece piece--4" id="piece4">
+              <strong>Фрагмент IV</strong>
+              <span>Место очищения.</span>
+            </article>
+            <article class="piece piece--5" id="piece5">
+              <strong>Фрагмент V</strong>
+              <span>Секретный сундук.</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="controls" id="controls">
+          <p id="promptText">Введи кодовое слово с первого артефакта.</p>
+          <div class="input-row">
+            <input
+              id="codeInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Кодовое слово"
+            />
+            <button id="actionButton" type="button">
+              Открыть следующую главу
+            </button>
+          </div>
+          <div class="status" id="statusText"></div>
+        </section>
+
+        <section class="message" id="finalMessage">
+          <div class="sparkles">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="message-inner">
+            <h3>Катя, я тебя очень сильно люблю.<br />С 8 марта ❤️</h3>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const chapters = [
+        {
+          title: "Начало пути - место уюта",
+          label: "Глава 1",
+          prompt: "Введи кодовое слово с первого артефакта.",
+          paragraphs: [
+            "Сегодня особенный день. И мне хотелось бы чтобы ты его провела интересно, поэтому я и придумал всю эту тему. Удачи 💋",
+            "",
+            "В этом доме спрятаны пять сладких артефактов — маленькие сокровища, каждое из которых связано и хранит часть одного очень важного послания.",
+            "Чтобы его собрать, нужно пройти небольшой путь по дому — через места, где есть уют, тепло и воспоминания.",
+            "",
+            "Начни с места, где мы любим отдыхать, смотреть фильмы и просто быть рядом. То место где мы очень много прожили моментов наешй жизни.",
+            "Там тебя ждёт первый артефакт.",
+          ],
+        },
+        {
+          title: "Моя кошечка голодная",
+          label: "Глава 2",
+          prompt: "Введи слово со второго артефакта.",
+          paragraphs: [
+            "Поздравляю ты умница ! Это я написал, а не ГПТ.",
+            "Иногда самые простые вещи становятся самыми ценными. У меня очень много теплых воспоминаний с тобой как мы иногда что-то готовили. И я всегда вспоминаю их с улыбкой.",
+            "Например, тихий вечер, мягкий диван и человек рядом, с которым можно просто молчать и всё равно чувствовать тепло.",
+            "И я рад что такие моменты у нас с тобой есть.",
+            "",
+            "Следующий артефакт спрятан там, где начинается утро, где появляется тепло и где всегда можно найти что-нибудь сладкое.",
+            "PS: Мы там готовили эликсир любви.",
+            "PSS: Клубничный эликсир любви.",
+          ],
+        },
+        {
+          title: "Кайфушки потягушки",
+          label: "Глава 3",
+          prompt: "Введи слово с третьего артефакта.",
+          paragraphs: [
+            "Ты нашла ещё один артефакт. Молодец !",
+            "Есть место куда всегда можно вернуться, например вот лег человек да? А потом проверь дверь, клянись, проверь еще раз. Потом воды захотелось, окно чтобы вдохнуть воздуха.",
+            "Именно это место куда мне всегда хочется вернуться в тепло и к ТЕБЕ. Я готов это делать всю жизнь.",
+            "Собственно артефакт и ждет тебя там куда хочется всегда вернуться.",
+          ],
+        },
+        {
+          title: "Там где видно принцессу",
+          label: "Глава 4",
+          prompt: "Введи слово с четвёртого артефакта.",
+          paragraphs: [
+            "Это место где хочется сдохнуть с утра но надо идти и продолжать свой путь.",
+            "И место где у нас было тоже очень много забавных моментов, вот я сижу и пишу все это и мне аж тепло.",
+            "Артефакт находится в очень дорогом другом артефакте, оооооочень дорогом и таком крутом, я даже сам иногда юзаю.",
+            "PS: Там где видно принцессу - зеркало. Ну ты реально у меня принцесса.",
+          ],
+        },
+        {
+          title: "Последний артефакт",
+          label: "Глава 5",
+          prompt: "Введи последнее кодовое слово.",
+          paragraphs: [
+            "Ну вот та самая финишная прямая, и ты увидишь то что я говорю тебе каждый день и скажу сегодня еще раз не один раз.",
+            "Спасибо тебе за все то время что мы с тобой.",
+            "Последний артефакт находится в сундуке. У нас их не так много.",
+          ],
+        },
+      ];
+
+      const codes = ["диван", "карамель", "сон", "зеркало", "любовь"];
+
+      let chapterIndex = 0;
+      let collected = 0;
+      let readyForReveal = false;
+
+      const chapterLabel = document.getElementById("chapterLabel");
+      const chapterTitle = document.getElementById("chapterTitle");
+      const chapterBody = document.getElementById("chapterBody");
+      const chapterCard = document.getElementById("chapterCard");
+      const promptText = document.getElementById("promptText");
+      const codeInput = document.getElementById("codeInput");
+      const actionButton = document.getElementById("actionButton");
+      const statusText = document.getElementById("statusText");
+      const mapProgress = document.getElementById("mapProgress");
+      const finalMessage = document.getElementById("finalMessage");
+
+      function normalize(value) {
+        return value.trim().toLowerCase().replace(/ё/g, "е");
+      }
+
+      function renderChapter() {
+        const chapter = chapters[chapterIndex];
+
+        chapterLabel.textContent = chapter.label;
+        chapterTitle.textContent = chapter.title;
+        promptText.textContent = chapter.prompt;
+        chapterBody.innerHTML = chapter.paragraphs
+          .map((text) => `<p>${text}</p>`)
+          .join("");
+        mapProgress.textContent = `${Math.min(collected + 1, 5)} из 5`;
+        statusText.textContent = "";
+        statusText.className = "status";
+        codeInput.value = "";
+        codeInput.focus();
+      }
+
+      function focusChapter() {
+        chapterCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.setTimeout(() => {
+          chapterCard.focus({ preventScroll: true });
+        }, 180);
+      }
+
+      function revealPiece(index) {
+        const piece = document.getElementById(`piece${index + 1}`);
+        if (piece) {
+          piece.classList.add("revealed");
+        }
+      }
+
+      function openFinalState() {
+        readyForReveal = true;
+        promptText.textContent =
+          "Все артефакты собраны. Надеюсь тебе понравилось!";
+        codeInput.style.display = "none";
+        actionButton.textContent = "Показать";
+        statusText.textContent = "Карта готова раскрыть своё послание.";
+        statusText.className = "status ok";
+        mapProgress.textContent = "5 из 5";
+      }
+
+      actionButton.addEventListener("click", () => {
+        if (readyForReveal) {
+          document.getElementById("mapCard").style.display = "none";
+          document.getElementById("controls").style.display = "none";
+          document.getElementById("chapterCard").style.display = "none";
+          finalMessage.classList.add("visible");
+          return;
+        }
+
+        const value = normalize(codeInput.value);
+        const expected = normalize(codes[chapterIndex]);
+
+        if (!value) {
+          statusText.textContent = "Нужно ввести кодовое слово.";
+          statusText.className = "status";
+          return;
+        }
+
+        if (value !== expected) {
+          statusText.textContent = "Это слово не подошло. Попробуй ещё раз.";
+          statusText.className = "status";
+          return;
+        }
+
+        revealPiece(chapterIndex);
+        collected += 1;
+
+        if (chapterIndex === chapters.length - 1) {
+          statusText.textContent = "Последний фрагмент занял своё место.";
+          statusText.className = "status ok";
+          openFinalState();
+          focusChapter();
+          return;
+        }
+
+        statusText.textContent = "Фрагмент карты открылся.";
+        statusText.className = "status ok";
+        chapterIndex += 1;
+        window.setTimeout(() => {
+          renderChapter();
+          focusChapter();
+        }, 500);
+      });
+
+      codeInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          actionButton.click();
+        }
+      });
+
+      renderChapter();
+    </script>
+  </body>
+</html>
